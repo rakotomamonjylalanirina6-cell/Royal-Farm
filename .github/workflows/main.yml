@@ -1,0 +1,43 @@
+
+name: Build Royal Farm APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - principal
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configurer Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurer Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Creer le projet Android
+        run: flutter create --platforms=android --org com.royalfarm .
+
+      - name: Installer les dependances
+        run: flutter pub get
+
+      - name: Construire l'APK
+        run: flutter build apk --release
+
+      - name: Telecharger l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: royal-farm-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
