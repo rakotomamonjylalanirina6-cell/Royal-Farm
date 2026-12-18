@@ -1,12 +1,11 @@
 
 name: Build Royal Farm APK
 
-on:
+'on':
   workflow_dispatch:
   push:
     branches:
       - principal
-      - main
 
 jobs:
   build:
@@ -27,17 +26,17 @@ jobs:
         with:
           channel: stable
 
-      - name: Create Android project
-        run: flutter create --platforms=android --org com.royalfarm .
+      - name: Check Flutter
+        run: flutter doctor -v
 
-      - name: Install dependencies
+      - name: Get dependencies
         run: flutter pub get
 
-      - name: Build Royal Farm APK
-        run: flutter build apk --release
+      - name: Build APK
+        run: flutter build apk --release --verbose
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: royal-farm-apk
+          name: Royal-Farm-APK
           path: build/app/outputs/flutter-apk/app-release.apk
